@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول إلى Messenger</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #00b2ff 0%, #0084ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(to bottom right, #0084ff, #00b2ff);
+            padding: 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-icon {
+            background-color: white;
+            color: #0084ff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-left: 15px;
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        .left-panel h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .left-panel p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .features {
+            margin-top: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .feature i {
+            margin-left: 10px;
+            color: #b3e0ff;
+        }
+        
+        .right-panel {
+            flex: 1;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            color: #0084ff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .input-with-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 45px 15px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #0084ff;
+            box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.1);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #0084ff;
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0073e6;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+        
+        .divider:before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 45%;
+            height: 1px;
+            background-color: #e0e0e0;
+        }
+        
+        .divider:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 45%;
+            height: 1px;
+            background-color: #e0e0e0;
+        }
+        
+        .divider span {
+            background-color: white;
+            padding: 0 15px;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+            color: #666;
+        }
+        
+        .signup-link a {
+            color: #0084ff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .result-container {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border: 2px dashed #0084ff;
+            display: none;
+        }
+        
+        .result-title {
+            font-size: 1.2rem;
+            color: #0084ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .result-title i {
+            margin-left: 8px;
+        }
+        
+        .result-item {
+            margin-bottom: 12px;
+            padding: 12px;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 4px solid #0084ff;
+        }
+        
+        .result-label {
+            font-weight: bold;
+            color: #555;
+            display: inline-block;
+            width: 120px;
+        }
+        
+        .result-value {
+            color: #333;
+            word-break: break-all;
+        }
+        
+        .password-strength {
+            margin-top: 8px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .strength-bar {
+            height: 5px;
+            flex: 1;
+            background-color: #eee;
+            border-radius: 3px;
+            margin-right: 10px;
+            overflow: hidden;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #ff4d4d;
+            border-radius: 3px;
+            transition: width 0.3s, background-color 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                padding: 30px;
+            }
+            
+            .right-panel {
+                padding: 30px 25px;
+            }
+        }
+        
+        .security-note {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff8e1;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            font-size: 14px;
+            color: #856404;
+        }
+        
+        .security-note i {
+            color: #ffc107;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fab fa-facebook-messenger"></i>
+                </div>
+                <div class="logo-text">Messenger</div>
+            </div>
+            
+            <h1>ابق على اتصال مع الأشخاص المهمين في حياتك</h1>
+            <p>مسنجر يتيح لك التواصل الفوري مع الأصدقاء والعائلة عبر الرسائل النصية والمكالمات الصوتية والمرئية.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-comment-dots fa-lg"></i>
+                    <span>مراسلة فورية مع أي شخص في أي وقت</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-video fa-lg"></i>
+                    <span>مكالمات فيديو عالية الجودة</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt fa-lg"></i>
+                    <span>محادثات مشفرة لتضمن خصوصيتك</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-sticker-mule fa-lg"></i>
+                    <span>مكتبة ضخمة من الملصقات والإيموجي</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="right-panel">
+            <h2 class="form-title">تسجيل الدخول إلى Messenger</h2>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم أو البريد الإلكتروني</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم أو البريد الإلكتروني" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <div class="input-with-icon">
+                        <input type="password" id="password" class="form-control" placeholder="أدخل كلمة المرور" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="password-strength-bar"></div>
+                        </div>
+                        <span id="password-strength-text">قوة كلمة المرور</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                
+                <div class="divider">
+                    <span>أو</span>
+                </div>
+                
+                <button type="button" class="btn btn-secondary" id="facebook-login">
+                    <i class="fab fa-facebook-square"></i> تسجيل الدخول باستخدام فيسبوك
+                </button>
+                
+                <div class="signup-link">
+                    ليس لديك حساب؟ <a href="#" id="signup-link">أنشئ حساب جديد</a>
+                </div>
+            </form>
+            
+            <div class="security-note">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>ملاحظة أمنية:</strong> هذا نموذج تعليمي فقط، ولا يتم إرسال البيانات إلى أي خادم.
+            </div>
+            
+            <div id="result-container" class="result-container">
+                <h3 class="result-title">
+                    <i class="fas fa-user-check"></i> بيانات المستخدم المدخلة
+                </h3>
+                <div class="result-item">
+                    <span class="result-label">اسم المستخدم:</span>
+                    <span class="result-value" id="result-username"></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">كلمة المرور:</span>
+                    <span class="result-value" id="result-password"></span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">وقت التسجيل:</span>
+                    <span class="result-value" id="result-time"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // الحصول على النموذج
+        const form = document.getElementById('login-form');
+        const resultContainer = document.getElementById('result-container');
+        
+        // عناصر عرض النتائج
+        const resultUsername = document.getElementById('result-username');
+        const resultPassword = document.getElementById('result-password');
+        const resultTime = document.getElementById('result-time');
+        
+        // شريط قوة كلمة المرور
+        const passwordInput = document.getElementById('password');
+        const passwordStrengthBar = document.getElementById('password-strength-bar');
+        const passwordStrengthText = document.getElementById('password-strength-text');
+        
+        // تحديث شريط قوة كلمة المرور
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            
+            // قياس قوة كلمة المرور
+            if (password.length >= 8) strength += 25;
+            if (/[A-Z]/.test(password)) strength += 25;
+            if (/[0-9]/.test(password)) strength += 25;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+            
+            // تحديث شريط القوة
+            passwordStrengthBar.style.width = strength + '%';
+            
+            // تحديث لون الشريط والنص
+            if (strength < 50) {
+                passwordStrengthBar.style.backgroundColor = '#ff4d4d';
+                passwordStrengthText.textContent = 'ضعيفة';
+            } else if (strength < 75) {
+                passwordStrengthBar.style.backgroundColor = '#ffa500';
+                passwordStrengthText.textContent = 'متوسطة';
+            } else {
+                passwordStrengthBar.style.backgroundColor = '#4CAF50';
+                passwordStrengthText.textContent = 'قوية';
+            }
+        });
+        
+        // معالجة إرسال النموذج
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // منع إرسال النموذج الفعلي
+            
+            // الحصول على القيم المدخلة
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // الحصول على الوقت الحالي
+            const now = new Date();
+            const timeString = now.toLocaleString('ar-SA', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // عرض البيانات المدخلة
+            resultUsername.textContent = username;
+            resultPassword.textContent = password;
+            resultTime.textContent = timeString;
+            
+            // إظهار حاوية النتائج
+            resultContainer.style.display = 'block';
+            
+            // عرض تنبيه
+            alert(`تم استلام بيانات الدخول:\n\nاسم المستخدم: ${username}\nكلمة المرور: ${password}\n\nوقت التسجيل: ${timeString}`);
+            
+            // إضافة تأثير بسيط
+            resultContainer.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                resultContainer.style.transform = 'scale(1)';
+            }, 300);
+        });
+        
+        // زر تسجيل الدخول باستخدام فيسبوك
+        document.getElementById('facebook-login').addEventListener('click', function() {
+            alert('في التطبيق الفعلي، سينقلك هذا الزر إلى صفحة مصادقة فيسبوك.');
+        });
+        
+        // رابط إنشاء حساب جديد
+        document.getElementById('signup-link').addEventListener('click', function(event) {
+            event.preventDefault();
+            alert('في التطبيق الفعلي، سينقلك هذا الرابط إلى نموذج إنشاء حساب جديد.');
+        });
+        
+        // إضافة تأثيرات عند التركيز على الحقول
+        const inputs = document.querySelectorAll('.form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
